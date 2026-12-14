@@ -12,7 +12,9 @@
   <a href="https://github.com/oye-Li-bc/PeekWord/releases">
     <img src="https://img.shields.io/badge/Windows-v1.0.0--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-38BDF8?style=flat-square" alt="Windows Release" />
   </a>
-  <img src="https://img.shields.io/badge/macOS%2014%2B-SwiftUI%20%E5%8E%9F%E7%94%9F%E7%89%88%E9%A2%84%E5%91%8A-64748B?style=flat-square" alt="macOS Upcoming" />
+  <a href="https://github.com/oye-Li-bc/PeekWord/releases">
+    <img src="https://img.shields.io/badge/macOS%2014%2B-v1.0.0--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-10B981?style=flat-square" alt="macOS Release" />
+  </a>
   <img src="https://img.shields.io/badge/Offline-770k%20Words%20%2B%20366k%20Phrases-10B981?style=flat-square" alt="Offline DB" />
 </p>
 
@@ -23,8 +25,8 @@
 把鼠标停在屏幕**任意位置的英文词或短语**上，**不用拖蓝、不用选中**，**轻敲一下 `Alt`（Windows）/ `⌥ Option`（macOS）**，原地弹出不抢焦点的半透明释义卡；鼠标移开自动消失，整个过程保持纯英文阅读习惯，只在真正卡住时零打断兜底。
 
 > **双端发布状态说明**：
-> - **Windows 10/11（x64）**：`v1.0.0-beta` 绿色便携包**已实测打包发布**，解压即可试用。
-> - **macOS 14+（Apple Silicon / Intel）**：原生 Swift + SwiftUI 版本核心源码已同步完成（基于 `ScreenCaptureKit` + Apple Vision，同样支持**全系统单词不选中 `⌥ Option` 秒查**），目前待真机 Mac 完成 `.dmg` 编译打包与签名实测后上线（欢迎 Mac 用户在 Issues 留言预约）。
+> - **Windows 10/11（x64）**：`PeekWord-v1.0-win64-portable.zip`（`81.5 MB`）— 本机真机测试与便携打包已通过，解压即可试用。
+> - **macOS 14+（Apple Silicon / Intel 通用版）**：`PeekWord-v1.0-macos-universal.dmg`（`39.92 MB`）— 基于原生 SwiftUI + `ScreenCaptureKit` + Apple Vision 构建，已在云端 `macos-15` 完成 Universal 通用包编译与离线词库/Vision OCR `--self-test` 自检（欢迎首位 Mac 实机体验者在 Issues 反馈权限弹窗与真实交互手感）。
 
 ## 界面实拍
 
@@ -34,13 +36,19 @@
 
 ---
 
-## 3 步开始使用（绿色免安装）
+## Windows 3 步开始使用（绿色免安装）
 
-1. 前往 **[Releases 页面](https://github.com/oye-Li-bc/PeekWord/releases)** 下载最新版 **`PeekWord-v1.0-win64-portable.zip`**（约 81.5 MB）。
+1. 前往 **[Releases 页面](https://github.com/oye-Li-bc/PeekWord/releases)** 下载最新版 **`PeekWord-v1.0-win64-portable.zip`**（约 `81.5 MB`）。
 2. 解压到任意文件夹（建议路径不含特殊字符，支持只读目录；个人配置与查词记录独立存放在 `%LOCALAPPDATA%\PeekWord\`）。
 3. 双击运行 **`PeekWord.exe`**，程序会静默驻留在屏幕右下角系统托盘：
    - **默认热键**：鼠标停在英文词上，**轻敲一下 `Alt`**（长按 `Alt + Tab` 切窗、或游戏里 `Alt + 拖拽` 旋转视角均不会误触发）。
    - **托盘右键菜单**：可随时切换热键（`轻敲 Alt` / `` ` `` / `Alt+Q` / `鼠标中键轻点` / `鼠标侧键`）、开启「非游戏窗口双击取词」、开关「开机自启」、查看「最近查过的词」或创建桌面快捷方式。
+
+## macOS 3 步开始使用（Apple Silicon / Intel Universal `.dmg`）
+
+1. 前往 **[Releases 页面](https://github.com/oye-Li-bc/PeekWord/releases)** 下载 **`PeekWord-v1.0-macos-universal.dmg`**（`39.92 MB`），双击打开后将 **`PeekWord.app`** 拖入 `Applications`（应用程序）。
+2. **首次打开授权说明**：因未购买 Apple 付费开发者证书（为 ad-hoc 本地签名），首次打开若提示“无法验证开发者”，请到 **系统设置 → 隐私与安全性** 底部点击 **「仍要打开」**（或在终端执行一次 `xattr -cr /Applications/PeekWord.app`）。
+3. 按菜单栏引导授予 **「屏幕录制（Screen Recording）」** 与 **「辅助功能（Accessibility）」** 权限后即可静默驻留顶部菜单栏：鼠标指着任意英文词，**不用选中**，**轻敲 `⌥ Option`** 原地出词。
 
 ---
 
@@ -62,12 +70,17 @@
 
 ## 安全与透明说明
 
-- **为什么 Windows Defender / SmartScreen 可能会弹出提示？**
-  本测试版 `.exe` 为个人开发者打包，尚未购买商业代码签名证书。初次运行若遇到蓝色“Windows 已保护你的电脑”拦截，可点击 **「更多信息」→「仍要运行」**。
-- **文件完整性校验（PowerShell）**：
-  下载压缩包后可在 PowerShell 运行以下命令核对 SHA-256 哈希值是否与 Release 页公布一致：
+- **为什么 Windows SmartScreen / macOS Gatekeeper 可能会弹出提示？**
+  本测试版尚未购买商业代码签名证书。Windows 初次运行若遇到“Windows 已保护你的电脑”，可核对 SHA-256 后点 **「更多信息」→「仍要运行」**；macOS 初次打开若提示无法验证，可在 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**（或执行 `xattr -cr /Applications/PeekWord.app`）。
+- **文件完整性校验**：
+  下载安装包后可分别在 PowerShell / macOS 终端运行以下命令核对 SHA-256 是否与 Release 页公布一致：
   ```powershell
+  # Windows (PowerShell)
   Get-FileHash .\PeekWord-v1.0-win64-portable.zip -Algorithm SHA256
+  ```
+  ```bash
+  # macOS (Terminal)
+  shasum -a 256 ~/Downloads/PeekWord-v1.0-macos-universal.dmg
   ```
 - **隐私承诺**：默认 100% 本地离线运行，**不联网、无后台遥测、不上传任何屏幕截图或个人数据**；若你自行填写了第三方 AI API Key，密钥仅明文保存在你本机的 `%LOCALAPPDATA%\PeekWord\config.json` 中。
 
