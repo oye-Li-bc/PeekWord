@@ -5,22 +5,26 @@
 <h1 align="center">PeekWord（瞬词）</h1>
 
 <p align="center">
-  <strong>轻量、离线优先、不抢焦点的 Windows 全场景指词即译工具</strong>
+  <strong>系统任意单词，不选中就能查 · 轻量、离线优先、不抢焦点的双端指词工具</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/oye-Li-bc/PeekWord/releases">
-    <img src="https://img.shields.io/badge/Release-v1.0.0--beta-38BDF8?style=flat-square" alt="Release" />
+    <img src="https://img.shields.io/badge/Windows-v1.0.0--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-38BDF8?style=flat-square" alt="Windows Release" />
   </a>
-  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20x64-1E293B?style=flat-square" alt="Platform" />
+  <img src="https://img.shields.io/badge/macOS%2014%2B-SwiftUI%20%E5%8E%9F%E7%94%9F%E7%89%88%E9%A2%84%E5%91%8A-64748B?style=flat-square" alt="macOS Upcoming" />
   <img src="https://img.shields.io/badge/Offline-770k%20Words%20%2B%20366k%20Phrases-10B981?style=flat-square" alt="Offline DB" />
 </p>
 
 ---
 
-玩英文游戏、看英文论文 PDF、刷网页或用英文软件时，不想为了一两个生词频繁切屏、也不想满屏中文让人偷懒？
+玩英文游戏、看英文论文 PDF、用全英文系统或专业软件时——菜单、报错弹窗、图片文字、游戏界面根本**没法拖蓝选中**，老切翻译软件太打断，满屏双语对照又容易偷懒？
 
-把鼠标停在任意英文词或短语上，**轻敲一下 `Alt`**，原地弹出不会抢焦点的半透明释义卡；鼠标移开自动消失，整个过程保持纯英文阅读习惯，只在真正卡住时零打断兜底。
+把鼠标停在屏幕**任意位置的英文词或短语**上，**不用拖蓝、不用选中**，**轻敲一下 `Alt`（Windows）/ `⌥ Option`（macOS）**，原地弹出不抢焦点的半透明释义卡；鼠标移开自动消失，整个过程保持纯英文阅读习惯，只在真正卡住时零打断兜底。
+
+> **双端发布状态说明**：
+> - **Windows 10/11（x64）**：`v1.0.0-beta` 绿色便携包**已实测打包发布**，解压即可试用。
+> - **macOS 14+（Apple Silicon / Intel）**：原生 Swift + SwiftUI 版本核心源码已同步完成（基于 `ScreenCaptureKit` + Apple Vision，同样支持**全系统单词不选中 `⌥ Option` 秒查**），目前待真机 Mac 完成 `.dmg` 编译打包与签名实测后上线（欢迎 Mac 用户在 Issues 留言预约）。
 
 ## 界面实拍
 
@@ -42,8 +46,9 @@
 
 ## 核心特性
 
-- **全场景通吃、不抢焦点**：基于 Windows 原生离线 OCR（即使未安装英文语言包也可自动通过中文 OCR 识别英文）与 `WS_EX_NOACTIVATE` 置顶悬浮窗，网页、PDF、视频字幕、软件菜单、无边框游戏内都能原地指词即译。
+- **系统任意单词，不用选中就能查**：不依赖系统剪贴板或“拖蓝划词”，无论是**系统设置菜单、应用报错弹窗、不可复制的 PDF、图片文字还是无边框英文游戏**，指过去轻敲 `Alt`（macOS 为 `⌥ Option`）即查即走，且悬浮窗绝不抢前台窗口焦点。
 - **77 万+ 离线词典 + 36.6 万多词短语**：内置完整 ECDICT 离线库，支持词形变化与动宾/短语还原（如指着 `figured` 自动匹配 `figure out`，指着 `granted` 自动匹配 `take for granted`）。
+- **自适应小字 OCR + 长词不截断**：针对高分屏与论文极小字号优化边缘留白与自适应超分重识，配合离线词典校对，减少尾字母漏切；浮窗采用双行头部布局，长学术词与多词短语完整显示。
 - **四大内置场景词包 + 自定义词库**：
   - `日常短语与习语`（口语、职场、高频地道表达）
   - `AI 与机器人科研`（RL / VLA / 具身智能 / 仿真与论文常用术语）
