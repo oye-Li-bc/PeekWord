@@ -12,8 +12,8 @@
   <a href="https://github.com/oye-Li-bc/PeekWord/releases">
     <img src="https://img.shields.io/badge/Windows-v1.0.0--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-38BDF8?style=flat-square" alt="Windows Release" />
   </a>
-  <a href="https://github.com/oye-Li-bc/PeekWord/releases">
-    <img src="https://img.shields.io/badge/macOS%2014%2B-v1.0.0--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-10B981?style=flat-square" alt="macOS Release" />
+  <a href="https://github.com/oye-Li-bc/PeekWord/releases/tag/v1.0.1-beta">
+    <img src="https://img.shields.io/badge/macOS%2014%2B-v1.0.1--beta%20%E5%B7%B2%E5%8F%91%E5%B8%83-10B981?style=flat-square" alt="macOS Release" />
   </a>
   <img src="https://img.shields.io/badge/Offline-770k%20Words%20%2B%20366k%20Phrases-10B981?style=flat-square" alt="Offline DB" />
 </p>
@@ -26,7 +26,7 @@
 
 > **双端发布状态说明**：
 > - **Windows 10/11（x64）**：`PeekWord-v1.0-win64-portable.zip`（`81.5 MB`）— 本机真机测试与便携打包已通过，解压即可试用。
-> - **macOS 14+（Apple Silicon / Intel 通用版）**：`PeekWord-v1.0-macos-universal.dmg`（`39.92 MB`）— 基于原生 SwiftUI + `ScreenCaptureKit` + Apple Vision 构建，已在云端 `macos-15` 完成 Universal 通用包编译与离线词库/Vision OCR `--self-test` 自检（欢迎首位 Mac 实机体验者在 Issues 反馈权限弹窗与真实交互手感）。
+> - **macOS 14+（Apple Silicon / Intel 通用版）**：`PeekWord-v1.0.1-macos-universal.dmg`（`40.27 MB`）— 基于原生 SwiftUI + `ScreenCaptureKit` + Apple Vision 构建，已在 Apple Silicon 真机完成 Universal（`arm64 + x86_64`）打包与实测优化：热态 OCR 平均 **33.8ms**，支持权限热生效、组合键防误触、设置窗 `⌘V` 粘贴等（见 [v1.0.1-beta 发布说明](RELEASE_NOTES_v1.0.1-beta.md)）。
 
 ## 界面实拍
 
@@ -46,7 +46,7 @@
 
 ## macOS 3 步开始使用（Apple Silicon / Intel Universal `.dmg`）
 
-1. 前往 **[Releases 页面](https://github.com/oye-Li-bc/PeekWord/releases)** 下载 **`PeekWord-v1.0-macos-universal.dmg`**（`39.92 MB`），双击打开后将 **`PeekWord.app`** 拖入 `Applications`（应用程序）。
+1. 前往 **[Releases 页面](https://github.com/oye-Li-bc/PeekWord/releases/tag/v1.0.1-beta)** 下载 **`PeekWord-v1.0.1-macos-universal.dmg`**（`40.27 MB`），双击打开后将 **`PeekWord.app`** 拖入 `Applications`（应用程序）。
 2. **首次打开授权说明**：因未购买 Apple 付费开发者证书（为 ad-hoc 本地签名），首次打开若提示“无法验证开发者”，请到 **系统设置 → 隐私与安全性** 底部点击 **「仍要打开」**（或在终端执行一次 `xattr -cr /Applications/PeekWord.app`）。
 3. 按菜单栏引导授予 **「屏幕录制（Screen Recording）」** 与 **「辅助功能（Accessibility）」** 权限后即可静默驻留顶部菜单栏：鼠标指着任意英文词，**不用选中**，**轻敲 `⌥ Option`** 原地出词。
 
@@ -80,7 +80,7 @@
   ```
   ```bash
   # macOS (Terminal)
-  shasum -a 256 ~/Downloads/PeekWord-v1.0-macos-universal.dmg
+  shasum -a 256 ~/Downloads/PeekWord-v1.0.1-macos-universal.dmg
   ```
 - **隐私承诺**：默认 100% 本地离线运行，**不联网、无后台遥测、不上传任何屏幕截图或个人数据**；若你自行填写了第三方 AI API Key，密钥仅明文保存在你本机的 `%LOCALAPPDATA%\PeekWord\config.json` 中。
 
