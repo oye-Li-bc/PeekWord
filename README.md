@@ -39,7 +39,7 @@
 
 | 极速离线识别 | 海量本地词库 | 零打断沉浸体验 | 100% 本地隐私 |
 | :---: | :---: | :---: | :---: |
-| **`~33.8 ms`** | **`77万+` / `36.6万+`** | **`0` 剪贴板占用** | **`0` 后台上传** |
+| **`~28.3 ms`** | **`77万+` / `36.6万+`** | **`0` 剪贴板占用** | **`0` 后台上传** |
 | macOS 原生 `ScreenCaptureKit` + Apple Vision / Windows WinRT OCR | 完整 ECDICT 词典 + 多词短语与动宾还原 | 无需拖蓝选字，浮窗永不抢前台焦点，移开自动收起 | 纯离线查词；按需可接本机 Ollama 或自带 API |
 
 ---
@@ -69,11 +69,11 @@
 ## 🚀 3 步快速开始
 
 ### macOS 14+（Apple Silicon & Intel Universal `.dmg`）
-1. 前往 **[v1.0.1-beta Release 页面](https://github.com/oye-Li-bc/PeekWord/releases/tag/v1.0.1-beta)** 下载 **`PeekWord-v1.0.1-macos-universal.dmg`**（`40.27 MB`），双击后将 **`PeekWord.app`** 拖入 `Applications`（应用程序）。
+1. 前往 **[v1.0.1-beta Release 页面](https://github.com/oye-Li-bc/PeekWord/releases/tag/v1.0.1-beta)** 下载 **`PeekWord-v1.0.1-macos-universal.dmg`**（`40.31 MB`），双击后将 **`PeekWord.app`** 拖入 `Applications`（应用程序）。
 2. **首次打开授权**：若 Gatekeeper 提示“无法验证开发者”（ad-hoc 本地签名），到 **系统设置 → 隐私与安全性** 点击 **「仍要打开」**，或终端执行 `xattr -cr /Applications/PeekWord.app`。
 3. 开启 **「辅助功能」** 与 **「屏幕录制」** 权限后**1.5 秒自动热生效（免重启）**，鼠标停在任意英文词上**轻敲 `⌥ Option`** 即可查词。
 
-> **macOS v1.0.1-beta 实机优化亮点**：真机热态 OCR 平均 **33.8 ms**（10pt 超小字 `104.3 ms`）、彻底修复 `⌘+⌥` 等组合键与 `⌥+滚轮/拖拽` 误触、支持设置窗 `⌘V` 粘贴、点击浮窗按钮零抢焦点、完美适配多屏负坐标。详见 [v1.0.1-beta 更新日志](RELEASE_NOTES_v1.0.1-beta.md)。
+> **macOS v1.0.1-beta 实机优化亮点**：真机热态 OCR 平均 **28.3 ms**（10pt 超小字 `78.7 ms`）、彻底修复 `⌘+⌥` 等组合键与 `⌥+滚轮/拖拽` 误触、支持设置窗 `⌘V` 粘贴、点击浮窗按钮零抢焦点、完美适配多屏负坐标。详见 [v1.0.1-beta 更新日志](RELEASE_NOTES_v1.0.1-beta.md)。
 
 ### Windows 10 / 11（64 位绿色免安装）
 1. 前往 **[v1.0.0-beta Release 页面](https://github.com/oye-Li-bc/PeekWord/releases/tag/v1.0.0-beta)** 下载 **`PeekWord-v1.0-win64-portable.zip`**（`81.5 MB`）。
@@ -106,9 +106,9 @@
    - **Windows**：核对下方 SHA-256 后，在 SmartScreen 弹窗点击「更多信息 → 仍要运行」。
 
 2. **安装包 SHA-256 校验值**：
-   - `PeekWord-v1.0.1-macos-universal.dmg`（`40.27 MB`）：
+   - `PeekWord-v1.0.1-macos-universal.dmg`（`40.31 MB`）：
      ```text
-     27d3ac1a6f70039ba108de3de670de2e20d491983a3bf6ac4efac1789228a016
+     d44db59afe99cca6152bbe1f2eeebda135da06e54461b930f99b2cf0b46b9a6a
      ```
      校验命令：`shasum -a 256 ~/Downloads/PeekWord-v1.0.1-macos-universal.dmg`
    - `PeekWord-v1.0-win64-portable.zip`（`81.5 MB`）：
@@ -131,7 +131,7 @@
 **PeekWord** is a lightweight, **100% offline**, **non-activating** screen-word lookup tool for **macOS 14+ (Apple Silicon & Intel)** and **Windows 10/11**.
 
 - **No text selection needed**: Hover your cursor over any English word—even inside system menus, error dialogs, scanned PDFs, images, or borderless games—and tap `⌥ Option` (macOS) or `Alt` (Windows).
-- **Ultra-fast local OCR**: Powered by `ScreenCaptureKit` + Apple Vision on macOS (**~33.8 ms** warm average, 10pt tiny-font enhancement) and WinRT OCR on Windows.
+- **Ultra-fast local OCR**: Powered by `ScreenCaptureKit` + Apple Vision on macOS (**~28.3 ms** warm average, 10pt tiny-font enhancement) and WinRT OCR on Windows.
 - **Rich offline dictionary**: Built-in **770k+** ECDICT entries, **366k+** lemmatized multi-word phrases, domain packs (Daily Phrases, AI/Robotics/RL, Software Dev, Civilization VI auto-context), plus optional local **Ollama** contextual explanation.
 - **Download**: Get the latest binaries from **[Releases](https://github.com/oye-Li-bc/PeekWord/releases)**.
 
